@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Marcos y Buenas Prácticas de Ciberseguridad | G4-CIBER-2026 LMS
+    </title>
+    <meta
+      name="description"
+      content="Plataforma LMS interactiva (Estilo Udemy + Campus Grupo Romero) para el curso autogestionado Marcos y Buenas Prácticas de Ciberseguridad (ISO/IEC 27001:2022, ISO/IEC 27002:2022, NIST CSF 2.0 y CIS Controls v8.1)."
+    />
+
+    <!-- Google Fonts (Inter + JetBrains Mono) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS CDN (para ejecución local estática conectada a internet) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+              mono: ['JetBrains Mono', 'monospace'],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Estilos Personalizados -->
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+
+  <body class="min-h-screen flex flex-col bg-[#FAF8F6] text-[#1E293B] antialiased">
+    <!-- VISTA INICIAL DE REGISTRO E INGRESO CON ID SIN CONTRASEÑA -->
+    <div id="lms-onboarding-root" class="hidden"></div>
+
+    <!-- SHELL DEL CAMPUS VIRTUAL (VISIBLE TRAS REGISTRARSE / INGRESAR) -->
+    <div id="lms-campus-shell" class="min-h-screen flex flex-col">
+      <!-- 1. BARRA SUPERIOR FIJA (Navegación Limpia sin Sidebar) -->
+      <header
+        id="lms-header"
+        class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/90 text-[#1E293B] shadow-xs"
+      ></header>
+
+      <!-- 2. BARRA DE PROGRESO GLOBAL ÚNICA DE 6 ETAPAS -->
+      <div id="lms-global-progress" class="no-print"></div>
+
+      <!-- 3. CONTENEDOR PRINCIPAL CENTRADO SIN BARRA LATERAL -->
+      <main
+        id="lms-main-content"
+        class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8"
+      ></main>
+    </div>
+
+    <!-- MODAL DE ALERTA DE INTEGRIDAD EN EVALUACIONES (3 STRIKES) -->
+    <div
+      id="lms-exam-warning-modal"
+      class="hidden fixed inset-0 z-[100] items-center justify-center p-4 bg-rose-950/90 backdrop-blur-md"
+    ></div>
+
+    <!-- MODAL DE CERTIFICADO Y REQUISITOS -->
+    <div
+      id="lms-certificate-modal"
+      class="hidden fixed inset-0 z-50 items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto"
+    ></div>
+
+    <!-- SCRIPTS MODULARES (Sin ES Module CORS para funcionar directo en file:// o servidor local) -->
+    <script src="src/data/module1Data.js"></script>
+    <script src="src/data/module2Data.js"></script>
+    <script src="src/data/module3Data.js"></script>
+    <script src="src/data/module4Data.js"></script>
+    <script src="src/data/closureData.js"></script>
+    <script src="src/js/storage.js"></script>
+    <script src="src/js/campusViews.js"></script>
+    <script src="src/js/components.js"></script>
+    <script src="src/js/module2Components.js"></script>
+    <script src="src/js/module3Components.js"></script>
+    <script src="src/js/module4Components.js"></script>
+    <script src="src/js/closureComponents.js"></script>
+    <script src="src/js/app.js"></script>
+  </body>
+</html>
